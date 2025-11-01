@@ -1,0 +1,5 @@
+// forms.js - masks and validation helpers
+export function applyMasks(){const masks={cpf:v=>v.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'),phone:v=>{v=v.replace(/\D/g,'');if(v.length<=10) return v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');return v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')},cep:v=>v.replace(/\D/g,'').replace(/(\d{5})(\d)/,'$1-$2')};document.querySelectorAll('[data-mask]').forEach(i=>i.addEventListener('input',e=>{const m=e.target.dataset.mask;if(masks[m]) e.target.value=masks[m](e.target.value)}));}
+export function nativeValidate(form){return form.checkValidity();}
+export function showFormError(msg){const el=document.getElementById('form-errors'); if(el) el.innerHTML='<div class="error-msg" role="alert">'+msg+'</div>';}
+export function clearFormError(){const el=document.getElementById('form-errors'); if(el) el.innerHTML='';}

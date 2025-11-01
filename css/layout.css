@@ -1,0 +1,1 @@
+.header{display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--primary);color:#fff}.logo{font-weight:700}.nav a{color:#fff;margin-left:12px;text-decoration:none}.footer{background:var(--muted);padding:16px;text-align:center;margin-top:24px}.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}

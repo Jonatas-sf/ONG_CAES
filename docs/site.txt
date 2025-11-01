@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patas Solidárias - ONG de Cuidado a Cães Abandonados</title>
+    <meta name="description" content="ONG dedicada ao resgate, cuidado e adoção de cães abandonados. Junte-se a nós nessa missão de amor e solidariedade.">
+    <meta name="keywords" content="ONG, cães abandonados, adoção, resgate animal, voluntariado">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal {
+            backdrop-filter: blur(5px);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Header always visible - fixed position */
+        #mainHeader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Add padding to body to compensate for fixed header */
+        body {
+            padding-top: 80px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981 0%, #10b981 var(--progress, 0%), #e5e7eb var(--progress, 0%), #e5e7eb 100%);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-50 font-sans">
+    <!-- Header -->
+    <header id="mainHeader" class="bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🐕</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Patas Solidárias</h1>
+                        <p class="text-sm text-gray-600">Amor que transforma vidas</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" onclick="showPage('home')" class="text-gray-700 hover:text-amber-600 transition-colors">Início</a>
+                    
+                    <!-- Menu Visitante -->
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-amber-600 transition-colors flex items-center">
+                            Visitante
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="showPage('contact')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Acessar informações de contato</a>
+                                <a href="#" onclick="showPage('gallery')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Compartilhar conteúdo em redes sociais</a>
+                                <a href="#" onclick="showPage('dogs')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Conhecer cães para adoção</a>
+                                <a href="#" onclick="showPage('projects')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Conhecer a organização e seus projetos</a>
+                                <a href="#" onclick="showPage('gallery')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Visualizar galeria de atividades</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Voluntário -->
+                    <div class="relative group" id="volunteerMenu">
+                        <button class="text-gray-700 hover:text-amber-600 transition-colors flex items-center">
+                            Voluntário
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="showPage('volunteer-history')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Histórico de Participação</a>
+                                <a href="#" onclick="showPage('volunteer-projects')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Projetos Ativos</a>
+                                <a href="#" onclick="showPage('volunteer-opportunities')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Oportunidades de Voluntariado</a>
+                                <a href="#" onclick="showPage('volunteer-experiences')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Compartilhar Experiências</a>
+                                <a href="#" onclick="showPage('volunteer-supporter')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Torne-se um Apoiador</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Apoiador -->
+                    <div class="relative group" id="supporterMenu" style="display: none;">
+                        <button class="text-gray-700 hover:text-amber-600 transition-colors flex items-center">
+                            Apoiador
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="showPage('supporter-resources')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Aplicação de Recursos</a>
+                                <a href="#" onclick="showPage('supporter-history')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Histórico de Participação</a>
+                                <a href="#" onclick="showPage('supporter-opportunities')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Oportunidades de Voluntariado</a>
+                                <a href="#" onclick="showPage('supporter-experiences')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Compartilhar Experiências</a>
+                                <a href="#" onclick="showPage('supporter-donate')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Realizar Doações</a>
+                                <a href="#" onclick="showPage('supporter-reports')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Relatórios de Transparência</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Gerenciar -->
+                    <div class="relative group" id="manageMenu" style="display: none;">
+                        <button class="text-gray-700 hover:text-amber-600 transition-colors flex items-center">
+                            Gerenciar
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="showPage('manage-metrics')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Métricas de Engajamento</a>
+                                <a href="#" onclick="showPage('manage-projects')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Gerenciar Projetos</a>
+                                <a href="#" onclick="showPage('manage-volunteers')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Gerenciar Voluntários</a>
+                                <a href="#" onclick="showPage('manage-institutional')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Informações Institucionais</a>
+                                <a href="#" onclick="showPage('manage-dogs')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Gerenciar Cães</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Login/Profile Button -->
+                <div class="flex items-center space-x-4">
+                    <button id="loginBtn" onclick="openLoginModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        Entrar
+                    </button>
+                    
+                    <!-- Profile Menu -->
+                    <div class="relative group" id="profileMenu" style="display: none;">
+                        <button class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-lg transition-colors flex items-center">
+                            Perfil
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute top-full right-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="#" onclick="showPage('profile')" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Meu Perfil</a>
+                                <a href="#" onclick="logout()" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 hover:text-amber-600">Desconectar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-bg text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-4xl mx-auto fade-in">
+                    <h2 class="text-5xl font-bold mb-6">Transformando Vidas com Amor</h2>
+                    <p class="text-xl mb-8 opacity-90">Resgatamos, cuidamos e encontramos lares amorosos para cães abandonados. Cada patinha importa, cada vida tem valor.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="handleHelpButton()" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Quero Ajudar
+                        </button>
+                        <button onclick="showPage('about')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                            Conheça Nossa História
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    <div class="card-hover bg-amber-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-4">🐕</div>
+                        <h3 class="text-3xl font-bold text-amber-600 mb-2">500+</h3>
+                        <p class="text-gray-600">Cães Resgatados</p>
+                    </div>
+                    <div class="card-hover bg-green-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-4">🏠</div>
+                        <h3 class="text-3xl font-bold text-green-600 mb-2">350+</h3>
+                        <p class="text-gray-600">Adoções Realizadas</p>
+                    </div>
+                    <div class="card-hover bg-blue-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-4">👥</div>
+                        <h3 class="text-3xl font-bold text-blue-600 mb-2">150+</h3>
+                        <p class="text-gray-600">Voluntários Ativos</p>
+                    </div>
+                    <div class="card-hover bg-purple-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-4">❤️</div>
+                        <h3 class="text-3xl font-bold text-purple-600 mb-2">5</h3>
+                        <p class="text-gray-600">Anos de Amor</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Como Você Pode Ajudar</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-5xl mb-4">🤝</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Seja Voluntário</h3>
+                        <p class="text-gray-600 mb-6">Dedique seu tempo e amor para cuidar dos nossos cãezinhos.</p>
+                        <button onclick="handleVolunteerClick()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">
+                            Quero Ser Voluntário
+                        </button>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-5xl mb-4">💝</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Seja Apoiador</h3>
+                        <p class="text-gray-600 mb-6">Contribua financeiramente para manter nossos projetos ativos.</p>
+                        <button onclick="handleDonationClick()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg transition-colors">
+                            Quero Apoiar
+                        </button>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-5xl mb-4">🏠</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Adote um Cão</h3>
+                        <p class="text-gray-600 mb-6">Dê um lar cheio de amor para um de nossos cãezinhos.</p>
+                        <button onclick="showPage('dogs')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg transition-colors">
+                            Ver Cães Disponíveis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Volunteer History Page -->
+    <div id="volunteer-history" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Histórico de Participação</h1>
+                    <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        ← Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total de Atividades</p>
+                                <p class="text-3xl font-bold text-blue-600">47</p>
+                            </div>
+                            <div class="text-3xl">📊</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Horas Voluntárias</p>
+                                <p class="text-3xl font-bold text-green-600">156</p>
+                            </div>
+                            <div class="text-3xl">⏰</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Cães Ajudados</p>
+                                <p class="text-3xl font-bold text-amber-600">23</p>
+                            </div>
+                            <div class="text-3xl">🐕</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Nível</p>
+                                <p class="text-3xl font-bold text-purple-600">Ouro</p>
+                            </div>
+                            <div class="text-3xl">🏆</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Timeline -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Linha do Tempo das Atividades</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-lg">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                                ✓
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg">Feira de Adoção - Shopping Center</h3>
+                                <p class="text-gray-600">Ajudou na organização e apresentação de 8 cães para adoção</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm text-gray-500">15 de Março, 2024 • 8 horas</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Concluído</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-lg">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                                ✓
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg">Cuidado de Animais - Abrigo</h3>
+                                <p class="text-gray-600">Alimentação, limpeza e socialização dos cães do abrigo</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm text-gray-500">08 de Março, 2024 • 6 horas</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Concluído</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                                🚗
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg">Transporte Veterinário</h3>
+                                <p class="text-gray-600">Transporte de 3 cães para consultas e vacinação</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm text-gray-500">01 de Março, 2024 • 4 horas</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Concluído</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-yellow-50 rounded-lg">
+                            <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold">
+                                📅
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg">Campanha de Arrecadação</h3>
+                                <p class="text-gray-600">Participação na campanha de arrecadação de ração</p>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-sm text-gray-500">25 de Março, 2024 • 6 horas</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">Agendado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Conquistas e Reconhecimentos</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="text-4xl mb-2">🏆</div>
+                            <h3 class="font-bold text-lg">Voluntário Ouro</h3>
+                            <p class="text-sm text-gray-600">Mais de 150 horas de voluntariado</p>
+                        </div>
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-4xl mb-2">🎯</div>
+                            <h3 class="font-bold text-lg">Dedicação Total</h3>
+                            <p class="text-sm text-gray-600">Participou de 10 eventos consecutivos</p>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-4xl mb-2">❤️</div>
+                            <h3 class="font-bold text-lg">Coração Solidário</h3>
+                            <p class="text-sm text-gray-600">Ajudou mais de 20 cães</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Progress -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Progresso Mensal</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Março 2024</span>
+                                <span class="text-sm text-gray-600">18/20 horas</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-500 h-3 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Fevereiro 2024</span>
+                                <span class="text-sm text-gray-600">20/20 horas</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-500 h-3 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Janeiro 2024</span>
+                                <span class="text-sm text-gray-600">16/20 horas</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-yellow-500 h-3 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Projects Page -->
+    <div id="volunteer-projects" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Projetos Ativos</h1>
+                    <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        ← Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Filter and Search -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" placeholder="Buscar projetos..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Todas as categorias</option>
+                            <option value="resgate">Resgate</option>
+                            <option value="saude">Saúde</option>
+                            <option value="educacao">Educação</option>
+                            <option value="adocao">Adoção</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Todos os status</option>
+                            <option value="aberto">Vagas Abertas</option>
+                            <option value="urgente">Urgente</option>
+                            <option value="completo">Completo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Featured Projects -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Projetos em Destaque</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-r from-red-50 to-red-100 p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">URGENTE</span>
+                                <span class="text-sm text-gray-600">5/10 voluntários</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Resgate de Emergência - Enchente</h3>
+                            <p class="text-gray-700 mb-4">Precisamos de voluntários para ajudar no resgate de cães afetados pelas enchentes na região metropolitana.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Início: Imediato</span>
+                                <button onclick="applyToProject('emergency-rescue')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Candidatar-se Agora
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">NOVO</span>
+                                <span class="text-sm text-gray-600">2/15 voluntários</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Centro de Reabilitação Canina</h3>
+                            <p class="text-gray-700 mb-4">Novo projeto para reabilitação de cães com traumas. Buscamos voluntários com experiência em comportamento animal.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">Início: 01/04/2024</span>
+                                <button onclick="applyToProject('rehabilitation')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Projects -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Todos os Projetos</h2>
+                    <div class="space-y-6">
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Feira de Adoção Mensal</h3>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Adoção</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Organização de feiras de adoção em shoppings e praças para encontrar lares para nossos cães.</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl mb-2">🏠</div>
+                                    <span class="text-sm text-gray-600">15/25 voluntários</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
+                                <div>
+                                    <span class="font-semibold">Duração:</span>
+                                    <p>Todo primeiro sábado do mês</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Local:</span>
+                                    <p>Shoppings e praças da cidade</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Horário:</span>
+                                    <p>8h às 17h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <span class="font-semibold text-sm">Requisitos:</span>
+                                <p class="text-sm text-gray-600">Disponibilidade nos fins de semana, habilidades de comunicação, amor pelos animais</p>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-sm text-green-600 font-semibold">✓ Vagas Disponíveis</span>
+                                    <span class="text-sm text-gray-500">Próxima: 06/04/2024</span>
+                                </div>
+                                <button onclick="applyToProject('adoption-fair')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Centro Veterinário Comunitário</h3>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Saúde</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Atendimento veterinário gratuito para animais de famílias de baixa renda e cuidados médicos para os cães do abrigo.</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl mb-2">🏥</div>
+                                    <span class="text-sm text-gray-600">8/15 voluntários</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
+                                <div>
+                                    <span class="font-semibold">Duração:</span>
+                                    <p>Projeto contínuo</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Local:</span>
+                                    <p>Clínica veterinária da ONG</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Horário:</span>
+                                    <p>Flexível (8h semanais)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <span class="font-semibold text-sm">Requisitos:</span>
+                                <p class="text-sm text-gray-600">Formação em veterinária ou áreas afins, disponibilidade de 8h semanais</p>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-sm text-green-600 font-semibold">✓ Vagas Disponíveis</span>
+                                    <span class="text-sm text-gray-500">Meta: 200 atendimentos/mês</span>
+                                </div>
+                                <button onclick="applyToProject('veterinary-center')" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow opacity-75">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Programa de Socialização Canina</h3>
+                                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">Treinamento</span>
+                                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Completo</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Atividades de socialização e treinamento básico para preparar os cães para adoção.</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl mb-2">🎓</div>
+                                    <span class="text-sm text-gray-600">10/10 voluntários</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
+                                <div>
+                                    <span class="font-semibold">Duração:</span>
+                                    <p>Projeto contínuo</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Local:</span>
+                                    <p>Área de treinamento do abrigo</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold">Horário:</span>
+                                    <p>Manhãs (6h às 10h)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <span class="font-semibold text-sm">Requisitos:</span>
+                                <p class="text-sm text-gray-600">Experiência com adestramento ou comportamento animal, paciência e dedicação</p>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-sm text-red-600 font-semibold">✗ Projeto Completo</span>
+                                    <span class="text-sm text-gray-500">Lista de espera disponível</span>
+                                </div>
+                                <button onclick="joinWaitingList('socialization')" class="bg-gray-400 text-white px-6 py-2 rounded-lg cursor-not-allowed">
+                                    Lista de Espera
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Opportunities Page -->
+    <div id="volunteer-opportunities" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Oportunidades de Voluntariado</h1>
+                    <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        ← Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Quick Match -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-800">Encontre a Oportunidade Perfeita</h2>
+                    <p class="text-gray-600 mb-6">Responda algumas perguntas e encontraremos as melhores oportunidades para você!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Sua disponibilidade</option>
+                            <option value="weekends">Fins de semana</option>
+                            <option value="weekdays">Dias de semana</option>
+                            <option value="evenings">Noites</option>
+                            <option value="flexible">Flexível</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Área de interesse</option>
+                            <option value="care">Cuidado direto</option>
+                            <option value="transport">Transporte</option>
+                            <option value="events">Eventos</option>
+                            <option value="admin">Administrativo</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Experiência</option>
+                            <option value="beginner">Iniciante</option>
+                            <option value="intermediate">Intermediário</option>
+                            <option value="advanced">Avançado</option>
+                        </select>
+                    </div>
+                    <button onclick="findMatches()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors">
+                        Encontrar Oportunidades
+                    </button>
+                </div>
+
+                <!-- Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-4xl mb-4">🐕</div>
+                        <h3 class="text-xl font-bold mb-2">Cuidado Direto</h3>
+                        <p class="text-gray-600 text-sm mb-4">Alimentação, limpeza e carinho</p>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">12 vagas</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-4xl mb-4">🚗</div>
+                        <h3 class="text-xl font-bold mb-2">Transporte</h3>
+                        <p class="text-gray-600 text-sm mb-4">Levar cães ao veterinário</p>
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">5 vagas</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-4xl mb-4">🎪</div>
+                        <h3 class="text-xl font-bold mb-2">Eventos</h3>
+                        <p class="text-gray-600 text-sm mb-4">Feiras e campanhas</p>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">8 vagas</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover">
+                        <div class="text-4xl mb-4">💼</div>
+                        <h3 class="text-xl font-bold mb-2">Administrativo</h3>
+                        <p class="text-gray-600 text-sm mb-4">Gestão e organização</p>
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">3 vagas</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Opportunities -->
+                <div class="space-y-6">
+                    <!-- Cuidado Direto -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">🐕</span>
+                            Cuidado Direto com os Animais
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Cuidador Matutino</h3>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Disponível</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Alimentação e cuidados básicos dos cães no período da manhã.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Horário:</strong> 6h às 10h</div>
+                                    <div><strong>Frequência:</strong> 2-3x por semana</div>
+                                    <div><strong>Experiência:</strong> Não necessária</div>
+                                </div>
+                                <button onclick="applyToOpportunity('morning-care')" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                            
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Socialização de Filhotes</h3>
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">Urgente</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Brincadeiras e socialização com filhotes para prepará-los para adoção.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Horário:</strong> 14h às 17h</div>
+                                    <div><strong>Frequência:</strong> Diária</div>
+                                    <div><strong>Experiência:</strong> Desejável</div>
+                                </div>
+                                <button onclick="applyToOpportunity('puppy-socialization')" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                            
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Cuidados Especiais</h3>
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">Especializado</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Cuidado de cães com necessidades especiais ou em recuperação.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Horário:</strong> Flexível</div>
+                                    <div><strong>Frequência:</strong> Conforme necessidade</div>
+                                    <div><strong>Experiência:</strong> Necessária</div>
+                                </div>
+                                <button onclick="applyToOpportunity('special-care')" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                            
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Limpeza e Manutenção</h3>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Disponível</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Limpeza dos canis, organização do espaço e manutenção básica.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Horário:</strong> 8h às 12h</div>
+                                    <div><strong>Frequência:</strong> 1-2x por semana</div>
+                                    <div><strong>Experiência:</strong> Não necessária</div>
+                                </div>
+                                <button onclick="applyToOpportunity('cleaning')" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transporte -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">🚗</span>
+                            Transporte e Logística
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Transporte Veterinário</h3>
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Urgente</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Levar cães para consultas, exames e procedimentos veterinários.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Requisitos:</strong> CNH e veículo próprio</div>
+                                    <div><strong>Frequência:</strong> 2-3x por semana</div>
+                                    <div><strong>Duração:</strong> 2-4 horas por viagem</div>
+                                </div>
+                                <button onclick="applyToOpportunity('vet-transport')" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                            
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Entrega de Doações</h3>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Disponível</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Coleta e entrega de doações de ração, medicamentos e materiais.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Requisitos:</strong> CNH e veículo</div>
+                                    <div><strong>Frequência:</strong> 1x por semana</div>
+                                    <div><strong>Duração:</strong> 3-5 horas</div>
+                                </div>
+                                <button onclick="applyToOpportunity('donation-delivery')" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Eventos -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                            <span class="text-3xl mr-3">🎪</span>
+                            Eventos e Campanhas
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Organizador de Feiras</h3>
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Disponível</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Organização e coordenação de feiras de adoção e eventos.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Habilidades:</strong> Organização e liderança</div>
+                                    <div><strong>Frequência:</strong> 1x por mês</div>
+                                    <div><strong>Duração:</strong> Dia inteiro</div>
+                                </div>
+                                <button onclick="applyToOpportunity('event-organizer')" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                            
+                            <div class="border border-gray-200 p-4 rounded-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-lg">Fotógrafo Voluntário</h3>
+                                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">Especializado</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Fotografar cães para perfis de adoção e documentar eventos.</p>
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div><strong>Requisitos:</strong> Equipamento próprio</div>
+                                    <div><strong>Frequência:</strong> Flexível</div>
+                                    <div><strong>Experiência:</strong> Desejável</div>
+                                </div>
+                                <button onclick="applyToOpportunity('photographer')" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg transition-colors">
+                                    Candidatar-se
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Experiences Page -->
+    <div id="volunteer-experiences" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Compartilhar Experiências</h1>
+                    <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        ← Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Share Experience Form -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Compartilhe Sua Experiência</h2>
+                    <form onsubmit="shareExperience(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="experienceTitle" class="block text-sm font-medium text-gray-700 mb-1">Título da Experiência</label>
+                                <input type="text" id="experienceTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Ex: Minha primeira feira de adoção">
+                            </div>
+                            <div>
+                                <label for="experienceCategory" class="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
+                                <select id="experienceCategory" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="cuidado">Cuidado dos Animais</option>
+                                    <option value="transporte">Transporte</option>
+                                    <option value="eventos">Eventos e Feiras</option>
+                                    <option value="resgate">Resgate</option>
+                                    <option value="adocao">Processo de Adoção</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="experienceText" class="block text-sm font-medium text-gray-700 mb-1">Conte sua experiência</label>
+                            <textarea id="experienceText" rows="6" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Descreva sua experiência como voluntário, o que aprendeu, momentos marcantes, dicas para outros voluntários..."></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="experienceRating" class="block text-sm font-medium text-gray-700 mb-1">Avaliação da Experiência</label>
+                                <select id="experienceRating" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    <option value="">Selecione</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                                    <option value="4">⭐⭐⭐⭐ Muito Boa</option>
+                                    <option value="3">⭐⭐⭐ Boa</option>
+                                    <option value="2">⭐⭐ Regular</option>
+                                    <option value="1">⭐ Precisa Melhorar</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="experienceDate" class="block text-sm font-medium text-gray-700 mb-1">Data da Atividade</label>
+                                <input type="date" id="experienceDate" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="experienceVisibility" class="block text-sm font-medium text-gray-700 mb-1">Visibilidade</label>
+                                <select id="experienceVisibility" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    <option value="public">Público (todos podem ver)</option>
+                                    <option value="volunteers">Apenas voluntários</option>
+                                    <option value="private">Privado (apenas eu)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="allowContact" class="rounded border-gray-300 text-amber-600 focus:ring-amber-500">
+                            <label for="allowContact" class="text-sm text-gray-700">Permitir que outros voluntários entrem em contato comigo sobre esta experiência</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Compartilhar Experiência
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Filter and Search -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" placeholder="Buscar experiências..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Todas as categorias</option>
+                            <option value="cuidado">Cuidado dos Animais</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="eventos">Eventos e Feiras</option>
+                            <option value="resgate">Resgate</option>
+                            <option value="adocao">Processo de Adoção</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Todas as avaliações</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                            <option value="4">⭐⭐⭐⭐ Muito Boa</option>
+                            <option value="3">⭐⭐⭐ Boa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Featured Experiences -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Experiências em Destaque</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-bold">DESTAQUE</span>
+                                <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Resgate que mudou minha vida</h3>
+                            <p class="text-gray-700 mb-4">Participei do meu primeiro resgate de emergência e foi uma experiência transformadora. Ver a gratidão nos olhos dos animais...</p>
+                            <div class="flex justify-between items-center text-sm text-gray-600">
+                                <span>Por: Maria Santos</span>
+                                <span>Resgate • 10/03/2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">INSPIRADOR</span>
+                                <div class="text-green-500">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">15 adoções em uma feira!</h3>
+                            <p class="text-gray-700 mb-4">Nossa equipe conseguiu encontrar lares para 15 cãezinhos em uma única feira. A organização foi perfeita e a emoção indescritível...</p>
+                            <div class="flex justify-between items-center text-sm text-gray-600">
+                                <span>Por: João Silva</span>
+                                <span>Eventos • 05/03/2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Experiences -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Todas as Experiências</h2>
+                    <div class="space-y-6" id="experiencesList">
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Minha primeira experiência como voluntário</h3>
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Cuidado</span>
+                                        <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Foi incrível poder ajudar os cãezinhos! Passei o dia cuidando deles e vi como cada um tem sua personalidade única. A equipe me recebeu muito bem e me ensinou tudo com paciência. Recomendo a todos que queiram fazer a diferença!</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-gray-500">
+                                <span>Por: <strong>Ana Costa</strong></span>
+                                <span>15 de Março, 2024</span>
+                            </div>
+                            <div class="mt-4 flex space-x-4">
+                                <button onclick="likeExperience(1)" class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                    <span>👍</span>
+                                    <span>12</span>
+                                </button>
+                                <button onclick="commentExperience(1)" class="flex items-center space-x-1 text-gray-600 hover:text-green-600">
+                                    <span>💬</span>
+                                    <span>3</span>
+                                </button>
+                                <button onclick="shareExperienceLink(1)" class="flex items-center space-x-1 text-gray-600 hover:text-purple-600">
+                                    <span>📤</span>
+                                    <span>Compartilhar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Transporte que salvou vidas</h3>
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Transporte</span>
+                                        <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Ajudei no transporte de 3 cães para consultas veterinárias de emergência. Um deles estava muito debilitado, mas com o atendimento rápido conseguimos salvá-lo. Ver a recuperação deles e saber que contribuí para isso não tem preço!</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-gray-500">
+                                <span>Por: <strong>Carlos Oliveira</strong></span>
+                                <span>08 de Março, 2024</span>
+                            </div>
+                            <div class="mt-4 flex space-x-4">
+                                <button onclick="likeExperience(2)" class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                    <span>👍</span>
+                                    <span>8</span>
+                                </button>
+                                <button onclick="commentExperience(2)" class="flex items-center space-x-1 text-gray-600 hover:text-green-600">
+                                    <span>💬</span>
+                                    <span>5</span>
+                                </button>
+                                <button onclick="shareExperienceLink(2)" class="flex items-center space-x-1 text-gray-600 hover:text-purple-600">
+                                    <span>📤</span>
+                                    <span>Compartilhar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-bold">Feira de adoção emocionante</h3>
+                                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">Eventos</span>
+                                        <div class="text-yellow-500">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">Participei da feira de adoção no último sábado e foi emocionante ver 8 cães encontrarem suas famílias! A organização estava perfeita, todos os voluntários muito dedicados. Chorei de emoção quando vi o Rex sendo adotado por uma família linda.</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-gray-500">
+                                <span>Por: <strong>Fernanda Lima</strong></span>
+                                <span>02 de Março, 2024</span>
+                            </div>
+                            <div class="mt-4 flex space-x-4">
+                                <button onclick="likeExperience(3)" class="flex items-center space-x-1 text-gray-600 hover:text-blue-600">
+                                    <span>👍</span>
+                                    <span>15</span>
+                                </button>
+                                <button onclick="commentExperience(3)" class="flex items-center space-x-1 text-gray-600 hover:text-green-600">
+                                    <span>💬</span>
+                                    <span>7</span>
+                                </button>
+                                <button onclick="shareExperienceLink(3)" class="flex items-center space-x-1 text-gray-600 hover:text-purple-600">
+                                    <span>📤</span>
+                                    <span>Compartilhar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Supporter Page -->
+    <div id="volunteer-supporter" class="page">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800">Torne-se um Apoiador</h1>
+                    <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        ← Voltar ao Início
+                    </button>
+                </div>
+
+                <!-- Hero Section -->
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-lg shadow-lg mb-8">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">💝</div>
+                        <h2 class="text-3xl font-bold mb-4 text-gray-800">Faça a Diferença Como Apoiador</h2>
+                        <p class="text-xl text-gray-600 mb-6">Seu apoio financeiro é fundamental para mantermos nossos projetos ativos e salvarmos mais vidas.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                            <div>
+                                <div class="text-3xl font-bold text-green-600">R$ 50</div>
+                                <p class="text-sm text-gray-600">Alimenta 1 cão por 1 mês</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600">R$ 150</div>
+                                <p class="text-sm text-gray-600">Cobre 1 consulta veterinária</p>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-purple-600">R$ 300</div>
+                                <p class="text-sm text-gray-600">Financia 1 castração</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Benefícios Exclusivos do Apoiador</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center p-4 bg-blue-50 rounded-lg">
+                            <div class="text-3xl mb-3">📊</div>
+                            <h3 class="font-bold mb-2">Relatórios Detalhados</h3>
+                            <p class="text-sm text-gray-600">Acompanhe como seus recursos estão sendo aplicados</p>
+                        </div>
+                        <div class="text-center p-4 bg-green-50 rounded-lg">
+                            <div class="text-3xl mb-3">🎯</div>
+                            <h3 class="font-bold mb-2">Impacto Direto</h3>
+                            <p class="text-sm text-gray-600">Veja quantos cães você ajudou diretamente</p>
+                        </div>
+                        <div class="text-center p-4 bg-purple-50 rounded-lg">
+                            <div class="text-3xl mb-3">🏆</div>
+                            <h3 class="font-bold mb-2">Reconhecimento</h3>
+                            <p class="text-sm text-gray-600">Certificados e reconhecimentos especiais</p>
+                        </div>
+                        <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                            <div class="text-3xl mb-3">🎪</div>
+                            <h3 class="font-bold mb-2">Eventos Exclusivos</h3>
+                            <p class="text-sm text-gray-600">Convites para eventos especiais da ONG</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donation Plans -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Planos de Apoio</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-6">
+                                <div class="text-4xl mb-3">🥉</div>
+                                <h3 class="text-xl font-bold mb-2">Apoiador Bronze</h3>
+                                <div class="text-3xl font-bold text-amber-600 mb-2">R$ 30</div>
+                                <p class="text-gray-600">por mês</p>
+                            </div>
+                            <ul class="space-y-2 mb-6 text-sm">
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Relatórios mensais</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Certificado digital</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Newsletter exclusiva</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Alimenta 1 cão por 20 dias</li>
+                            </ul>
+                            <button onclick="selectPlan('bronze', 30)" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-lg transition-colors">
+                                Escolher Plano
+                            </button>
+                        </div>
+                        
+                        <div class="border-2 border-green-500 p-6 rounded-lg hover:shadow-lg transition-shadow relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                                POPULAR
+                            </div>
+                            <div class="text-center mb-6">
+                                <div class="text-4xl mb-3">🥈</div>
+                                <h3 class="text-xl font-bold mb-2">Apoiador Prata</h3>
+                                <div class="text-3xl font-bold text-green-600 mb-2">R$ 75</div>
+                                <p class="text-gray-600">por mês</p>
+                            </div>
+                            <ul class="space-y-2 mb-6 text-sm">
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Tudo do Bronze +</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Visitas mensais ao abrigo</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Fotos dos cães ajudados</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Alimenta 1 cão por 1 mês</li>
+                            </ul>
+                            <button onclick="selectPlan('prata', 75)" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg transition-colors">
+                                Escolher Plano
+                            </button>
+                        </div>
+                        
+                        <div class="border border-gray-200 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                            <div class="text-center mb-6">
+                                <div class="text-4xl mb-3">🥇</div>
+                                <h3 class="text-xl font-bold mb-2">Apoiador Ouro</h3>
+                                <div class="text-3xl font-bold text-yellow-600 mb-2">R$ 150</div>
+                                <p class="text-gray-600">por mês</p>
+                            </div>
+                            <ul class="space-y-2 mb-6 text-sm">
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Tudo do Prata +</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Apadrinhamento de 1 cão</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Relatórios semanais</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Cobre 1 consulta veterinária</li>
+                            </ul>
+                            <button onclick="selectPlan('ouro', 150)" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-lg transition-colors">
+                                Escolher Plano
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Donation -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Doação Personalizada</h2>
+                    <form onsubmit="processVolunteerDonation(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="volunteerDonationType" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Doação</label>
+                                <select id="volunteerDonationType" required onchange="toggleVolunteerDonationAmount()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="monetary">Doação em Dinheiro</option>
+                                    <option value="monthly">Doação Mensal Recorrente</option>
+                                    <option value="food">Ração e Alimentos</option>
+                                    <option value="medicine">Medicamentos</option>
+                                    <option value="toys">Brinquedos e Acessórios</option>
+                                    <option value="equipment">Equipamentos</option>
+                                </select>
+                            </div>
+                            <div id="volunteerMonetaryAmount" class="hidden">
+                                <label for="volunteerDonationAmount" class="block text-sm font-medium text-gray-700 mb-1">Valor (R$)</label>
+                                <input type="number" id="volunteerDonationAmount" min="1" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Ex: 50.00">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="donationPurpose" class="block text-sm font-medium text-gray-700 mb-1">Finalidade Específica (opcional)</label>
+                            <select id="donationPurpose" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                <option value="">Onde mais precisar</option>
+                                <option value="food">Alimentação dos cães</option>
+                                <option value="medical">Cuidados veterinários</option>
+                                <option value="rescue">Operações de resgate</option>
+                                <option value="shelter">Manutenção do abrigo</option>
+                                <option value="adoption">Feiras de adoção</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="volunteerDonationMessage" class="block text-sm font-medium text-gray-700 mb-1">Mensagem (opcional)</label>
+                            <textarea id="volunteerDonationMessage" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Deixe uma mensagem de apoio ou dedicatória..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="anonymousDonation" class="rounded border-gray-300 text-amber-600 focus:ring-amber-500">
+                            <label for="anonymousDonation" class="text-sm text-gray-700">Fazer doação anônima</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Fazer Primeira Doação e Tornar-se Apoiador
+                        </button>
+                    </form>
+                    <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p class="text-sm text-yellow-800">
+                            <strong>Obs.:</strong> Esta é uma simulação. Nenhuma transação real será processada.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Success Stories -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Histórias de Sucesso</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-gray-200 p-4 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                    JS
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">João Silva</h3>
+                                    <p class="text-sm text-gray-600">Apoiador há 2 anos</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm mb-3">"Ser apoiador da Patas Solidárias mudou minha perspectiva. Ver os relatórios mensais e saber que ajudei 24 cães a encontrarem lares é indescritível!"</p>
+                            <div class="text-xs text-gray-500">
+                                <span>💰 R$ 1.800 doados</span> • <span>🐕 24 cães ajudados</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-200 p-4 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                    MC
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">Maria Costa</h3>
+                                    <p class="text-sm text-gray-600">Apoiadora há 1 ano</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm mb-3">"Comecei como voluntária e me tornei apoiadora. A transparência da ONG é impressionante - sei exatamente onde cada real é aplicado!"</p>
+                            <div class="text-xs text-gray-500">
+                                <span>💰 R$ 900 doados</span> • <span>🐕 12 cães ajudados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 modal hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Entrar</h2>
+                <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label for="loginUsername" class="block text-sm font-medium text-gray-700 mb-1">Usuário</label>
+                    <input type="text" id="loginUsername" name="username" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" id="loginPassword" name="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                    Entrar
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Não tem uma conta?</p>
+                <button onclick="openRegisterModal()" class="text-amber-600 hover:text-amber-700 font-semibold">
+                    Cadastre-se aqui
+                </button>
+            </div>
+            
+            <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                <p class="text-sm text-gray-600 mb-2"><strong>Contas de teste:</strong></p>
+                <p class="text-xs text-gray-500">Admin: admin / admin123</p>
+                <p class="text-xs text-gray-500">Voluntário: testev / teste123</p>
+                <p class="text-xs text-gray-500">Apoiador: testea / teste123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 modal hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Cadastro</h2>
+                <button onclick="closeRegisterModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <fieldset class="border border-gray-200 rounded-lg p-4">
+                    <legend class="text-sm font-medium text-gray-700 px-2">Informações Pessoais</legend>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label for="regFullName" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                            <input type="text" id="regFullName" name="fullName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="regEmail" class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                            <input type="email" id="regEmail" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                    Cadastrar
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Já tem uma conta?</p>
+                <button onclick="openLoginModal()" class="text-amber-600 hover:text-amber-700 font-semibold">
+                    Faça login aqui
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let testUsers = {
+            'admin': { password: 'admin123', role: 'admin', name: 'Administrador', hasDonated: true },
+            'testev': { password: 'teste123', role: 'volunteer', name: 'Usuário Voluntário', hasDonated: false },
+            'testea': { password: 'teste123', role: 'volunteer', name: 'Usuário Apoiador', hasDonated: true }
+        };
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.getElementById('registerModal').classList.add('flex');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('flex');
+        }
+
+        // Login handling
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (testUsers[username] && testUsers[username].password === password) {
+                currentUser = {
+                    username: username,
+                    role: testUsers[username].role,
+                    name: testUsers[username].name
+                };
+                
+                updateUIForLoggedInUser();
+                closeLoginModal();
+                showMessage('Login realizado com sucesso!', 'success');
+            } else {
+                showMessage('Usuário ou senha incorretos!', 'error');
+            }
+        }
+
+        // Register handling
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const userData = Object.fromEntries(formData);
+            
+            const username = userData.email.split('@')[0];
+            
+            if (testUsers[username]) {
+                showMessage('Este usuário já existe!', 'error');
+                return;
+            }
+            
+            testUsers[username] = {
+                password: 'temp123',
+                role: 'volunteer',
+                name: userData.fullName,
+                hasDonated: false
+            };
+            
+            showMessage('Cadastro realizado com sucesso! Use seu email como usuário e senha "temp123".', 'success');
+            closeRegisterModal();
+            openLoginModal();
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            showPage('home');
+            showMessage('Logout realizado com sucesso!', 'success');
+        }
+
+        // Helper function to get user role
+        function getUserRole() {
+            if (!currentUser) return null;
+            
+            if (currentUser.role === 'admin') return 'admin';
+            
+            const userData = testUsers[currentUser.username];
+            if (userData && userData.hasDonated) {
+                return 'supporter';
+            }
+            
+            return 'volunteer';
+        }
+
+        // UI Updates
+        function updateUIForLoggedInUser() {
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('profileMenu').style.display = 'block';
+            
+            const userRole = getUserRole();
+            
+            if (currentUser.role === 'admin') {
+                document.getElementById('manageMenu').style.display = 'block';
+                document.getElementById('volunteerMenu').style.display = 'none';
+                document.getElementById('supporterMenu').style.display = 'block';
+            } else if (userRole === 'supporter') {
+                document.getElementById('manageMenu').style.display = 'none';
+                document.getElementById('volunteerMenu').style.display = 'none';
+                document.getElementById('supporterMenu').style.display = 'block';
+            } else {
+                document.getElementById('manageMenu').style.display = 'none';
+                document.getElementById('volunteerMenu').style.display = 'block';
+                document.getElementById('supporterMenu').style.display = 'none';
+            }
+        }
+
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loginBtn').style.display = 'block';
+            document.getElementById('profileMenu').style.display = 'none';
+            document.getElementById('manageMenu').style.display = 'none';
+            document.getElementById('volunteerMenu').style.display = 'block';
+            document.getElementById('supporterMenu').style.display = 'none';
+        }
+
+        // Message system
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-20 left-1/2 transform -translate-x-1/2 z-50 p-4 rounded-lg shadow-lg fade-in max-w-md w-full mx-4 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        // Helper button functions
+        function handleHelpButton() {
+            if (currentUser) {
+                const userRole = getUserRole();
+                if (userRole === 'supporter' || currentUser.role === 'admin') {
+                    showPage('supporter-donate');
+                } else {
+                    showPage('volunteer-opportunities');
+                }
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function handleVolunteerClick() {
+            if (currentUser) {
+                showPage('volunteer-opportunities');
+            } else {
+                openLoginModal();
+            }
+        }
+
+        function handleDonationClick() {
+            if (currentUser) {
+                const userRole = getUserRole();
+                if (userRole === 'supporter' || currentUser.role === 'admin') {
+                    showPage('supporter-donate');
+                } else {
+                    showPage('volunteer-supporter');
+                }
+            } else {
+                openLoginModal();
+            }
+        }
+
+        // Volunteer functions
+        function applyToProject(projectType) {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            showMessage(`Candidatura para "${projectType}" enviada com sucesso!`, 'success');
+        }
+
+        function applyToOpportunity(opportunityType) {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            showMessage(`Candidatura enviada com sucesso!`, 'success');
+        }
+
+        function joinWaitingList(projectType) {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            showMessage('Você foi adicionado à lista de espera!', 'success');
+        }
+
+        function findMatches() {
+            showMessage('Buscando oportunidades perfeitas para você...', 'success');
+        }
+
+        function shareExperience(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            showMessage('Experiência compartilhada com sucesso!', 'success');
+            event.target.reset();
+        }
+
+        function likeExperience(id) {
+            showMessage('Curtida adicionada!', 'success');
+        }
+
+        function commentExperience(id) {
+            showMessage('Funcionalidade de comentários em desenvolvimento!', 'success');
+        }
+
+        function shareExperienceLink(id) {
+            showMessage('Link copiado para a área de transferência!', 'success');
+        }
+
+        function selectPlan(planType, amount) {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            // Mark user as having donated
+            if (testUsers[currentUser.username]) {
+                testUsers[currentUser.username].hasDonated = true;
+            }
+            
+            showMessage(`Plano ${planType} selecionado! Você agora é um Apoiador!`, 'success');
+            
+            // Update UI to reflect new supporter status
+            updateUIForLoggedInUser();
+            
+            // Redirect to supporter page
+            setTimeout(() => {
+                showPage('supporter-resources');
+            }, 2000);
+        }
+
+        function toggleVolunteerDonationAmount() {
+            const select = document.getElementById('volunteerDonationType');
+            const amountDiv = document.getElementById('volunteerMonetaryAmount');
+            
+            if (select.value === 'monetary' || select.value === 'monthly') {
+                amountDiv.classList.remove('hidden');
+                document.getElementById('volunteerDonationAmount').required = true;
+            } else {
+                amountDiv.classList.add('hidden');
+                document.getElementById('volunteerDonationAmount').required = false;
+            }
+        }
+
+        function processVolunteerDonation(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            const type = document.getElementById('volunteerDonationType').value;
+            const amount = document.getElementById('volunteerDonationAmount').value;
+            
+            // Mark user as having donated
+            if (testUsers[currentUser.username]) {
+                testUsers[currentUser.username].hasDonated = true;
+            }
+            
+            let successMessage = 'Parabéns! Você agora é um Apoiador!';
+            if (type === 'monetary' && amount) {
+                successMessage = `Parabéns! Sua doação de R$ ${amount} foi registrada! Você agora é um Apoiador!`;
+            }
+            
+            showMessage(successMessage, 'success');
+            
+            // Update UI to reflect new supporter status
+            updateUIForLoggedInUser();
+            
+            // Redirect to supporter page
+            setTimeout(() => {
+                showPage('supporter-resources');
+            }, 2000);
+            
+            event.target.reset();
+            document.getElementById('volunteerMonetaryAmount').classList.add('hidden');
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            
+            if (event.target === loginModal) {
+                closeLoginModal();
+            }
+            if (event.target === registerModal) {
+                closeRegisterModal();
+            }
+        });
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLoginModal();
+                closeRegisterModal();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99772f5747339ad4',t:'MTc2MTk1NTk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

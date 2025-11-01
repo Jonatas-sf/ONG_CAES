@@ -1,0 +1,1 @@
+/* base.css - variables and reset */:root{--primary:#0b6cf6;--accent:#ff7a4d;--muted:#f3f4f6;--max:1200px;--space:16px}*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:#fff;color:#111}a{color:var(--primary)}.container{max-width:var(--max);margin:0 auto;padding:0 var(--space);}
