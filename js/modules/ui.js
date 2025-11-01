@@ -1,0 +1,2 @@
+// ui.js - small UI helpers
+export function showToast(msg){const root=document.getElementById('toast-root')||document.body;const el=document.createElement('div');el.className='toast';el.textContent=msg;el.style.position='fixed';el.style.right='16px';el.style.bottom='16px';el.style.background='#0b1320';el.style.color='#fff';el.style.padding='10px 14px';el.style.borderRadius='8px';root.appendChild(el);setTimeout(()=>el.remove(),3500);}
